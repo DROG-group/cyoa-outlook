@@ -32,7 +32,8 @@ export const actionRouter = Router();
  */
 actionRouter.post("/action", async (req: Request, res: Response) => {
   try {
-    const { sessionId, nodeId, choiceValue } = req.body;
+    // Express 5 leaves req.body undefined when no JSON body was parsed.
+    const { sessionId, nodeId, choiceValue } = req.body ?? {};
 
     if (!sessionId || !nodeId || !choiceValue) {
       return res.status(400).json({ error: "Missing sessionId, nodeId, or choiceValue" });
