@@ -32,7 +32,8 @@ export const startRouter = Router();
  */
 startRouter.post("/start", async (req: Request, res: Response) => {
   try {
-    const { email } = req.body;
+    // Express 5 leaves req.body undefined when no JSON body was parsed.
+    const { email } = req.body ?? {};
 
     if (!email) {
       return res.status(400).json({ error: "Missing email" });
